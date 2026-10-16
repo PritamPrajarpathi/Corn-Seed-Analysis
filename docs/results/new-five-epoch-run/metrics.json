@@ -1,0 +1,80 @@
+{
+  "classes": [
+    "Broken",
+    "Discolored",
+    "Healthy"
+  ],
+  "total": 2000,
+  "correct": 1938,
+  "incorrect": 62,
+  "accuracy": 0.969,
+  "confusion_matrix": [
+    [
+      382,
+      4,
+      14
+    ],
+    [
+      2,
+      758,
+      40
+    ],
+    [
+      1,
+      1,
+      798
+    ]
+  ],
+  "per_class": [
+    {
+      "class_name": "Broken",
+      "precision": 0.9922077922077922,
+      "recall": 0.955,
+      "f1": 0.973248407643312,
+      "support": 400
+    },
+    {
+      "class_name": "Discolored",
+      "precision": 0.9934469200524246,
+      "recall": 0.9475,
+      "f1": 0.9699296225207933,
+      "support": 800
+    },
+    {
+      "class_name": "Healthy",
+      "precision": 0.9366197183098591,
+      "recall": 0.9975,
+      "f1": 0.9661016949152543,
+      "support": 800
+    }
+  ],
+  "macro_average": {
+    "precision": 0.974091476856692,
+    "recall": 0.9666666666666667,
+    "f1": 0.9697599083597866
+  },
+  "weighted_average": {
+    "precision": 0.970468213786472,
+    "recall": 0.969,
+    "f1": 0.9690622085030813
+  },
+  "zero_division": 0,
+  "metadata": {
+    "evaluated_at_utc": "2026-10-16T05:09:20.065161+00:00",
+    "preprocessing": {
+      "size": [
+        224,
+        224
+      ],
+      "color": "RGB",
+      "interpolation": "nearest",
+      "scaling": "1/255",
+      "augmentation": false
+    },
+    "caveat": "The current training script monitors dataset/Test as validation data. Results on that folder are preliminary and do not establish independent generalization.",
+    "model": "reports/training/seminar3_2026-10-16/model.h5",
+    "model_sha256": "d363fbf12279bbd987ae86880e6ed7171098748015ab7673d097f959028a77d6",
+    "data": "dataset/Test",
+    "history_source": "reports/training/seminar3_2026-10-16/training_history.json"
+  }
+}

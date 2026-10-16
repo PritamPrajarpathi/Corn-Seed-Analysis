@@ -1,0 +1,4 @@
+actual / predicted,Broken,Discolored,Healthy
+Broken,382,4,14
+Discolored,2,758,40
+Healthy,1,1,798

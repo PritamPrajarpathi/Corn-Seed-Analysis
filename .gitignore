@@ -2,3 +2,5 @@
 /dataset joined/*
 .venv/
 venv/
+/reports/
+__pycache__/

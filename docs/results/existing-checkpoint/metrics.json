@@ -1,0 +1,79 @@
+{
+  "classes": [
+    "Broken",
+    "Discolored",
+    "Healthy"
+  ],
+  "total": 2000,
+  "correct": 1935,
+  "incorrect": 65,
+  "accuracy": 0.9675,
+  "confusion_matrix": [
+    [
+      385,
+      2,
+      13
+    ],
+    [
+      3,
+      751,
+      46
+    ],
+    [
+      1,
+      0,
+      799
+    ]
+  ],
+  "per_class": [
+    {
+      "class_name": "Broken",
+      "precision": 0.9897172236503856,
+      "recall": 0.9625,
+      "f1": 0.9759188846641318,
+      "support": 400
+    },
+    {
+      "class_name": "Discolored",
+      "precision": 0.99734395750332,
+      "recall": 0.93875,
+      "f1": 0.9671603348358017,
+      "support": 800
+    },
+    {
+      "class_name": "Healthy",
+      "precision": 0.9312354312354313,
+      "recall": 0.99875,
+      "f1": 0.9638118214716527,
+      "support": 800
+    }
+  ],
+  "macro_average": {
+    "precision": 0.9727655374630456,
+    "recall": 0.9666666666666668,
+    "f1": 0.968963680323862
+  },
+  "weighted_average": {
+    "precision": 0.9693752002255775,
+    "recall": 0.9675,
+    "f1": 0.9675726394558081
+  },
+  "zero_division": 0,
+  "metadata": {
+    "evaluated_at_utc": "2026-10-16T05:07:23.464522+00:00",
+    "preprocessing": {
+      "size": [
+        224,
+        224
+      ],
+      "color": "RGB",
+      "interpolation": "nearest",
+      "scaling": "1/255",
+      "augmentation": false
+    },
+    "caveat": "The current training script monitors dataset/Test as validation data. Results on that folder are preliminary and do not establish independent generalization.",
+    "model": "corn_model_mobilenetv2_random.h5",
+    "model_sha256": "da0e55a51ac621a3e1be0110e5c43c5ebe75c2566b8c3392a20002563d5f2c54",
+    "data": "dataset/Test"
+  }
+}
