@@ -22,6 +22,33 @@ The new run's curves must not be attributed to the original checkpoint.
 See [all saved results](docs/results/README.md) for accuracy, precision,
 recall, F1-score, confusion matrices, and the underlying metrics.
 
+## Other Particles test
+
+The saved MobileNetV2 model rejected **599 of 600 image views (99.83%)**
+when only Healthy predictions were accepted. One image passed as Healthy.
+
+| Predicted class | Image views | Share |
+| --- | ---: | ---: |
+| Broken | 347 | 57.83% |
+| Discolored | 252 | 42.00% |
+| Healthy | 1 | 0.17% |
+
+The model has no Other Particles label, so exact classification accuracy
+on these images was **0% (0/600)**. The rejection rate counts Broken and
+Discolored predictions together. Mean confidence in the predicted class
+was 84.94%.
+
+From the repository root, use a Python environment with the dependencies
+in `requirements.txt` installed and run:
+
+```powershell
+py evaluate_other_particles.py
+```
+
+The [script](evaluate_other_particles.py) reads `dataset/Test/Other Particals`
+(spelled as stored), prints the summary, and saves per-image predictions to
+`reports/other_particles_predictions.csv`.
+
 ## Run in the VS Code terminal
 
 Install Python dependencies into your project's virtual environment:
@@ -30,8 +57,11 @@ Install Python dependencies into your project's virtual environment:
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Provide class folders under `dataset/Train` and `dataset/Test`. The class
-mapping is in `classes.json`. Dataset images are not included in this repository.
+The repository includes all 2,600 test images. For training, supply
+`dataset/Train` with the three classes in `classes.json`.
+Before running either three-class command below, temporarily move
+`dataset/Test/Other Particals` outside `dataset/Test` so only Broken,
+Discolored, and Healthy remain. Restore it before running the Other Particles test.
 
 Evaluate the existing checkpoint and open its graph report:
 
