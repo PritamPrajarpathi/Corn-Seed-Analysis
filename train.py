@@ -117,12 +117,13 @@ def prepare_split_folders(train_paths, test_paths):
     return train_dir, test_dir
 
 
-def create_generator(directory: Path, generator: ImageDataGenerator, shuffle: bool, batch_size=BATCH_SIZE):
+def create_generator(directory: Path, generator: ImageDataGenerator, shuffle: bool, batch_size=BATCH_SIZE, classes=None):
     return generator.flow_from_directory(
         directory,
         target_size=IMAGE_SIZE,
         batch_size=batch_size,
         class_mode="categorical",
+        classes=classes,
         shuffle=shuffle,
         seed=SEED,
     )
@@ -161,11 +162,13 @@ def train_model(epochs=EPOCHS, batch_size=BATCH_SIZE, output_dir=None):
             shuffle=True,
             batch_size=batch_size,
         )
+        print("Validation-only directories excluded:", sorted(p.name for p in val_dir.iterdir() if p.is_dir() and p.name not in train_generator.class_indices))
         val_generator = create_generator(
             val_dir,
             ImageDataGenerator(rescale=1.0 / 255.0),
             shuffle=False,
             batch_size=batch_size,
+            classes=list(train_generator.class_indices),
         )
         print(f"Training samples: {train_generator.samples}")
         print(f"Validation samples: {val_generator.samples}")
@@ -193,6 +196,7 @@ def train_model(epochs=EPOCHS, batch_size=BATCH_SIZE, output_dir=None):
             ImageDataGenerator(rescale=1.0 / 255.0),
             shuffle=False,
             batch_size=batch_size,
+            classes=list(train_generator.class_indices),
         )
 
     base_model = MobileNetV2(
